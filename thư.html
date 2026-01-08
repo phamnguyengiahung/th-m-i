@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Mời Phương Anh - Kỷ Niệm 10/1/2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+
+        .page.hidden {
+            opacity: 0;
+            transform: translateX(100%);
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .page.prev {
+            opacity: 0;
+            transform: translateX(-100%);
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        /* Trang 1 - Giới thiệu */
+        .page-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .page-1 h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-1 .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            text-align: center;
+        }
+
+        .anniversary-date {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            margin: 30px 0;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .heart-large {
+            font-size: 5em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 30px 0;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Trang 2 - Thư mời */
+        .page-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .invitation-container {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .invitation-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .invitation-header h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .name-highlight {
+            color: #f5576c;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .invitation-content {
+            line-height: 2;
+            color: #333;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .invitation-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .invitation-content .greeting {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+
+        .date-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .date-box .date-label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .date-box .date-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .invitation-content .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #764ba2;
+            font-size: 1.2em;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.3em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* Trang 3 - Chương trình */
+        .page-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .program-container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .program-container h2 {
+            font-size: 3em;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .program-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.8s ease-out both;
+            text-align: left;
+        }
+
+        .program-item:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .program-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .program-item:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .program-item:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .program-item:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .program-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .program-item h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-item p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .time-badge {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Trang 4 - Kết thúc */
+        .page-4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .final-message {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .final-message h2 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .final-message p {
+            font-size: 1.5em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-maybe {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-maybe:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* Nút chuyển trang */
+        .nav-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .nav-button.prev {
+            left: 30px;
+            right: auto;
+        }
+
+        .nav-button.hidden {
+            display: none;
+        }
+
+        /* Điểm chỉ báo trang */
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .decorative-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #764ba2, transparent);
+            margin: 30px 0;
+        }
+
+        .celebration-icon {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Điểm chỉ báo trang -->
+    <div class="page-indicator">
+        <div class="indicator-dot active" data-page="0"></div>
+        <div class="indicator-dot" data-page="1"></div>
+        <div class="indicator-dot" data-page="2"></div>
+        <div class="indicator-dot" data-page="3"></div>
+    </div>
+
+    <!-- Trang 1: Giới thiệu -->
+    <div class="page page-1 active">
+        <h1>💌 Thư Mời Đặc Biệt</h1>
+        <div class="subtitle">Gửi <span class="name-highlight">Phương Anh</span> yêu dấu</div>
+        <div class="anniversary-date">🎉 10/01/2026 🎉</div>
+        <div class="heart-large">❤️</div>
+        <div class="subtitle">Ngày kỷ niệm đặc biệt của chúng ta</div>
+    </div>
+
+    <!-- Trang 2: Thư mời -->
+    <div class="page page-2 hidden">
+        <div class="invitation-container">
+            <div class="invitation-header">
+                <h2>Thư Mời Đi Chơi</h2>
+                <div class="celebration-icon">🎊</div>
+            </div>
+
+            <div class="invitation-content">
+                <p class="greeting">Gửi <span class="name-highlight">Phương Anh</span> yêu quý <span
+                        class="heart">❤️</span></p>
+
+                <p>
+                    Ngày 10 tháng 1 năm 2026 sắp tới là một ngày đặc biệt đối với chúng ta. Đó là ngày kỷ niệm
+                    của chúng mình - một cột mốc quan trọng trong hành trình tình yêu của chúng ta.
+                </p>
+
+                <div class="date-box">
+                    <div class="date-label">📅 Ngày kỷ niệm</div>
+                    <div class="date-value">10/01/2026</div>
+                </div>
+
+                <p>
+                    Anh muốn mời em cùng anh đi chơi vào ngày đặc biệt này. Anh đã chuẩn bị một chương trình
+                    thật đặc biệt để chúng ta có thể cùng nhau tạo ra những kỷ niệm đẹp và đáng nhớ.
+                </p>
+
+                <p>
+                    Em biết không, mỗi khoảnh khắc bên em đều là một món quà quý giá đối với anh. Ngày kỷ niệm này
+                    sẽ là cơ hội để chúng ta cùng nhau nhìn lại những kỷ niệm đã qua và hướng tới tương lai tươi sáng
+                    phía trước.
+                </p>
+
+                <p>
+                    Anh hy vọng em sẽ đồng ý đi chơi cùng anh vào ngày này. Anh hứa sẽ làm mọi thứ để em có một ngày
+                    thật vui vẻ và hạnh phúc!
+                </p>
+
+                <div class="decorative-line"></div>
+
+                <p class="signature">
+                    Với tất cả tình yêu,<br>
+                    <strong>Người yêu em</strong> <span class="heart">💕</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang 3: Chương trình -->
+    <div class="page page-3 hidden">
+        <div class="program-container">
+            <h2>📋 Chương Trình Ngày Kỷ Niệm</h2>
+
+            <div class="program-item">
+                <div class="time-badge">🌅 8:00 - 9:00</div>
+                <h3>☕ Bữa sáng cùng nhau</h3>
+                <p>Bắt đầu ngày mới với bữa sáng ngon miệng tại một quán cà phê yêu thích, cùng nhau trò chuyện và lên
+                    kế hoạch cho ngày đặc biệt.</p>
+            </div>
+
+            <div class="program-item">
+                <div class="time-badge">🌳 9:30 - 12:00</div>
+                <h3>🌸 Dạo chơi công viên</h3>
+                <p>Đi dạo trong công viên xanh mát, chụp những bức ảnh kỷ niệm đẹp và cùng nhau tận hưởng không khí
+                    trong lành.</p>
+            </div>
+
+            <div class="program-item">
+                <div class="time-badge">🍽️ 12:30 - 14:00</div>
+                <h3>🍴 Bữa trưa đặc biệt</h3>
+                <p>Thưởng thức bữa trưa tại nhà hàng lãng mạn, nơi chúng ta có thể cùng nhau nhìn lại những kỷ niệm đẹp.
+                </p>
+            </div>
+
+            <div class="program-item">
+                <div class="time-badge">🎬 14:30 - 17:00</div>
+                <h3>🎭 Xem phim hoặc tham quan</h3>
+                <p>Cùng nhau xem một bộ phim hay hoặc tham quan một địa điểm đẹp, tạo ra những khoảnh khắc đáng nhớ.</p>
+            </div>
+
+            <div class="program-item">
+                <div class="time-badge">🌆 17:30 - 19:00</div>
+                <h3>🌅 Ngắm hoàng hôn</h3>
+                <p>Đến một địa điểm đẹp để cùng nhau ngắm hoàng hôn, một khoảnh khắc lãng mạn và đáng nhớ.</p>
+            </div>
+
+            <div class="program-item">
+                <div class="time-badge">🌙 19:30 - 21:30</div>
+                <h3>🍰 Bữa tối kỷ niệm</h3>
+                <p>Kết thúc ngày với bữa tối đặc biệt tại nhà hàng sang trọng, cùng nhau thưởng thức những món ăn ngon
+                    và chia sẻ những cảm xúc.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang 4: Kết thúc -->
+    <div class="page page-4 hidden">
+        <div class="final-message">
+            <h2>Em Có Đồng Ý Không?</h2>
+            <p>
+                <span class="name-highlight">Phương Anh</span> yêu quý,<br><br>
+                Ngày 10/01/2026 sẽ là một ngày đặc biệt nếu có em bên cạnh.<br><br>
+                Em có muốn cùng anh đi chơi vào ngày kỷ niệm này không? <span class="heart">💕</span>
+            </p>
+
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="showYesMessage()">Có, em đồng ý! 💖</button>
+                <button class="btn btn-maybe" onclick="showMaybeMessage()">Để em suy nghĩ... 🤔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="nav-button prev hidden" onclick="changePage(-1)">‹</button>
+    <button class="nav-button next" onclick="changePage(1)">›</button>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 4;
+
+        function changePage(direction) {
+            const pages = document.querySelectorAll('.page');
+            const indicators = document.querySelectorAll('.indicator-dot');
+            const prevBtn = document.querySelector('.nav-button.prev');
+            const nextBtn = document.querySelector('.nav-button.next');
+
+            // Ẩn trang hiện tại
+            pages[currentPage].classList.remove('active');
+            pages[currentPage].classList.add('hidden');
+            indicators[currentPage].classList.remove('active');
+
+            // Chuyển trang
+            currentPage += direction;
+
+            // Giới hạn trang
+            if (currentPage < 0) currentPage = 0;
+            if (currentPage >= totalPages) currentPage = totalPages - 1;
+
+            // Hiển thị trang mới
+            pages[currentPage].classList.remove('hidden');
+            pages[currentPage].classList.add('active');
+            indicators[currentPage].classList.add('active');
+
+            // Hiển thị/ẩn nút điều hướng
+            if (currentPage === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentPage === totalPages - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        // Click vào điểm chỉ báo để chuyển trang
+        document.querySelectorAll('.indicator-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const direction = index > currentPage ? 1 : -1;
+                const steps = Math.abs(index - currentPage);
+                for (let i = 0; i < steps; i++) {
+                    setTimeout(() => changePage(direction), i * 100);
+                }
+            });
+        });
+
+        // Phím mũi tên để điều hướng
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changePage(-1);
+            if (e.key === 'ArrowRight') changePage(1);
+        });
+
+        // Hàm xử lý khi click "Có"
+        function showYesMessage() {
+            alert('💖 Cảm ơn em rất nhiều! Anh rất vui khi em đồng ý! Ngày 10/01/2026 sẽ là một ngày đáng nhớ! Anh hứa sẽ làm mọi thứ để em hạnh phúc! 💕');
+        }
+
+        // Hàm xử lý khi click "Để em suy nghĩ"
+        function showMaybeMessage() {
+            alert('💭 Không sao cả em, anh sẽ kiên nhẫn chờ đợi. Anh hy vọng em sẽ suy nghĩ và đồng ý đi chơi cùng anh vào ngày kỷ niệm 10/01/2026! 💕');
+        }
+    </script>
+</body>
+
+</html>
